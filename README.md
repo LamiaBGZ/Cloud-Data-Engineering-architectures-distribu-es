@@ -2,6 +2,12 @@
 
 *Cloud Data Engineering & architectures distribuées — MSc Data, 2e année*
 
+## S4 · Apache Iceberg et décision d’architecture
+
+Le [rendu ADR 0001](docs/adr/0001-format-de-table.md) propose de conserver Delta Lake pour VoltaNord. Le [protocole et les résultats](docs/s4-mesures.md) détaillent les 45 chronométrages sur 6 840 850 lignes et les contrôles de partitionnement. Ces deux documents sont consultables sur GitHub sans connexion à Databricks.
+
+Pour reproduire les essais sur Databricks, exécuter le [comparatif Delta, Iceberg et UniForm](notebooks/04_iceberg.py), puis le [laboratoire PyIceberg](notebooks/04_iceberg_partitions.py). Le tag Git `adr-0001` identifie la version remise.
+
 ## Le contexte
 
 VoltaNord Énergie est un fournisseur d'électricité (fictif) d'environ 450 clients, particuliers et professionnels, répartis dans 12 régions de France métropolitaine. Son SI est un empilement classique : une base opérationnelle, une plateforme de télérelève des compteurs communicants, un outil de facturation, un export bancaire, un CRM ancien et des données météo achetées à l'extérieur.
