@@ -23,24 +23,22 @@ Ce fichier recense les anomalies détectées sur les sources brutes, leur volume
 
 ## Contrôles de non-régression validés
 
-* **Lot 1 — Contrats SCD Type 2 (`workspace.silver.contrats_historique`) :**
-  * **600** versions historisées (`443` contrats initiaux au 01/01/2026 + `157` événements CDC distincts).
-  * **507** clés `contract_id` distinctes au total (`502` clés encore présentes non supprimées + `5` contrats supprimés).
-  * **0** chevauchement d'intervalles (`valid_from` / `valid_to`) et **0** contrat avec plus d'une version courante (`is_current = True`).
-  * Rejeu idempotent validé sur deux exécutions consécutives.
-* **Lot 2 — Télémétrie horaire (`workspace.silver.telemetrie`) :**
-  * **1 390 157** lignes Bronze intégralement comptabilisées (`1 368 170` lignes Silver uniques + `410` rejets JSON + `951` rejets techniques sans index + `20 626` doublons horaires).
-  * Unicité stricte garantie sur `(meter_id, hour_utc)` (**0** doublon résiduel).
-  * Rejeu idempotent validé sur deux exécutions consécutives.
-* **Lot 3 — Référentiels, Facturation, Paiements & CRM :**
-  * Référentiels nettoyés et dédoublonnés : **456** clients (`customers`), **502** sites (`sites`), **512** compteurs (`meters` 100 % sur 14 chiffres), **6** grilles tarifaires (`tariffs`).
-  * **1 895** factures (`factures`) et **324** tickets CRM (`crm_tickets`) intégrés avec **0** rejet.
-  * **1 850** paiements (`paiements`) intégralement rapprochés (`1 688` directs + `162` extraits du libellé, **0** orphelin).
-* **Lot 4 — Référentiels Géographiques & Météo :**
-  * **50** départements (`ref_departements_regions`), **12** stations météo (`ref_stations_meteo`) et **1 440** relevés quotidiens uniques (`meteo`, **0** rejet).
-  * Distinction explicite entre schéma sans `INSOLH` en janvier–février (**708** lignes) et relevés incomplets (**121** lignes : `35` en janvier, `23` en février, `37` en mars, `26` en avril).
-
----
+- **Lot 1 — Contrats SCD Type 2 (`workspace.silver.contrats_historique`) :**
+  - **600** versions historisées (`443` contrats initiaux au 01/01/2026 + `157` événements CDC distincts).
+  - **507** clés `contract_id` distinctes au total (`502` clés encore présentes non supprimées + `5` contrats supprimés).
+  - **0** chevauchement d'intervalles (`valid_from` / `valid_to`) et **0** contrat avec plus d'une version courante (`is_current = True`).
+  - Rejeu idempotent validé sur deux exécutions consécutives.
+- **Lot 2 — Télémétrie horaire (`workspace.silver.telemetrie`) :**
+  - **1 390 157** lignes Bronze intégralement comptabilisées (`1 368 170` lignes Silver uniques + `410` rejets JSON + `951` rejets techniques sans index + `20 626` doublons horaires).
+  - Unicité stricte garantie sur `(meter_id, hour_utc)` (**0** doublon résiduel).
+  - Rejeu idempotent validé sur deux exécutions consécutives.
+- **Lot 3 — Référentiels, Facturation, Paiements & CRM :**
+  - Référentiels nettoyés et dédoublonnés : **456** clients (`customers`), **502** sites (`sites`), **512** compteurs (`meters` 100 % sur 14 chiffres), **6** grilles tarifaires (`tariffs`).
+  - **1 895** factures (`factures`) et **324** tickets CRM (`crm_tickets`) intégrés avec **0** rejet.
+  - **1 850** paiements (`paiements`) intégralement rapprochés (`1 688` directs + `162` extraits du libellé, **0** orphelin).
+- **Lot 4 — Référentiels Géographiques & Météo :**
+  - **50** départements (`ref_departements_regions`), **12** stations météo (`ref_stations_meteo`) et **1 440** relevés quotidiens uniques (`meteo`, **0** rejet).
+  - Distinction explicite entre schéma sans `INSOLH` en janvier–février (**708** lignes) et relevés incomplets (**121** lignes : `35` en janvier, `23` en février, `37` en mars, `26` en avril).
 
 ## S1 · Ce que nous avons relevé avant l’ingestion
 
